@@ -1,1 +1,173 @@
-file:///C:/Users/user/AppData/Local/Temp/24165bcd-95f5-45fa-a72e-58b0235c2f45_snack_basket_photo_fixed.zip.f45/index.html#about
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>스낵바구니</title>
+
+    <style>
+        body {
+            background-color: #fffaf3;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            color: #68452f;
+            margin: 0;
+        }
+
+        h1 {
+            color: brown;
+        }
+
+        .menu {
+            background-color: beige;
+            padding: 20px;
+        }
+
+        .menu a {
+            color: #68452f;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        .product {
+            background-color: white;
+            border: 1px solid brown;
+            border-radius: 10px;
+            width: 300px;
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        img {
+            width: 250px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        button {
+            background-color: brown;
+            color: white;
+            padding: 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #a66b42;
+        }
+
+        input {
+            padding: 10px;
+            width: 220px;
+        }
+
+        .about {
+            background-color: #f2e6d8;
+            padding: 30px;
+        }
+
+        @media (min-width: 850px) {
+            .product-list {
+                display: flex;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .product {
+                margin: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>SNACK BASKET</h1>
+    <p>다양한 과자를 만나보세요!</p>
+
+    <div class="menu">
+        <a href="#home">홈</a> |
+        <a href="#products">상품</a> |
+        <a href="#about">회사 소개</a>
+        <button onclick="alert('로그인 화면입니다!')">로그인</button>
+        <button onclick="alert('회원가입 화면입니다!')">회원가입</button>
+    </div>
+
+    <h2 id="home">오늘의 간식</h2>
+    <p>달콤하고 맛있는 간식이 기다리고 있어요!</p>
+
+    <input type="text" id="search" placeholder="과자 이름 검색하기">
+    <button onclick="searchProduct()">검색</button>
+
+    <hr>
+
+    <h2 id="products">추천 상품</h2>
+
+    <div class="product-list">
+
+        <div class="product">
+            <img src="사진 데이터" alt="호두과자">
+            <h2>호두과자</h2>
+            <p>고소하고 달콤한 호두과자입니다.</p>
+            <h3>가격 : 5,000원</h3>
+            <button onclick="addCart('호두과자')">장바구니 담기</button>
+        </div>
+
+        <div class="product">
+            <img src="사진 데이터" alt="초코 브라우니">
+            <h2>초코 브라우니</h2>
+            <p>진한 초콜릿 맛의 브라우니입니다.</p>
+            <h3>가격 : 4,500원</h3>
+            <button onclick="addCart('초코 브라우니')">장바구니 담기</button>
+        </div>
+
+        <div class="product">
+            <img src="사진 데이터" alt="프링글스">
+            <h2>프링글스</h2>
+            <p>바삭하고 짭짤한 감자칩입니다.</p>
+            <h3>가격 : 3,000원</h3>
+            <button onclick="addCart('프링글스')">장바구니 담기</button>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <h2>상품 상세 설명</h2>
+    <p>호두과자 : 고소한 호두가 들어간 간식</p>
+    <p>브라우니 : 달콤하고 촉촉한 초콜릿 간식</p>
+    <p>프링글스 : 바삭한 감자칩</p>
+
+    <div class="about" id="about">
+        <h2>회사 소개</h2>
+        <p>스낵바구니는 다양한 과자를 소개하는 과자 쇼핑몰입니다.</p>
+        <p>작은 간식으로 일상에 달콤한 행복을 더해보세요!</p>
+    </div>
+
+    <p>Copyright 2026 SNACK BASKET</p>
+
+    <script>
+        function addCart(name) {
+            alert(name + " 상품을 장바구니에 담았습니다!");
+        }
+
+        function searchProduct() {
+            var keyword = document.getElementById("search").value;
+            var products = document.getElementsByClassName("product");
+
+            for (var i = 0; i < products.length; i++) {
+                var name = products[i].getElementsByTagName("h2")[0].innerHTML;
+
+                if (name.indexOf(keyword) >= 0) {
+                    products[i].style.display = "block";
+                } else {
+                    products[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
+
